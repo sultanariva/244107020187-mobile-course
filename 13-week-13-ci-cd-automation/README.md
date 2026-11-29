@@ -211,6 +211,10 @@ PR #17 ([run 46258833044](https://github.com/sultanariva/244107020187-mobile-cou
 
 ![Run gagal karena test merah](screenshots/03_run_gagal_test_merah.png)
 
+Tangkapan layar di atas berasal dari halaman job
+([141333583709](https://github.com/sultanariva/244107020187-mobile-course/actions/runs/46258833044/job/141333583709))
+pada run tersebut, karena di halaman itu daftar langkah yang dilewati ikut terlihat.
+
 | Yang diperiksa | Hasil |
 | --- | --- |
 | Kesimpulan run | `failure` |
