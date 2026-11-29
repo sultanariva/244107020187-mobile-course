@@ -89,7 +89,39 @@ Tag `v1.1.0` menunjuk commit yang sudah lolos pipeline.
 Workflow ini tidak memakai `secrets:` sama sekali, sehingga aman dijalankan pada
 PR (termasuk dari fork) tanpa membocorkan apa pun.
 
-## 6. Risiko yang masih terbuka
+## 7. Bukti gate dan pemeriksaan lokal
+
+Gate test diuji dengan percobaan terkendali, bukan asumsi. Satu berkas test dibuat
+gagal (`expect(1 + 1, 3)`) di branch `test/ci-gate-verification` dan diajukan lewat
+PR #17 ([run 46258833044](https://github.com/sultanariva/244107020187-mobile-course/actions/runs/46258833044)):
+
+| Yang diperiksa | Hasil |
+| --- | --- |
+| Kesimpulan run | `failure` |
+| Langkah gagal | `Test + coverage` |
+| Ringkasan test | `68 tests passed, 1 failed.` |
+| Build APK, build AAB, unggah artefak | tidak dijalankan |
+
+Artinya kegagalan test tidak hanya mewarnai job, tetapi menghentikan sisa pipeline:
+tidak ada artefak yang dihasilkan dari kode bermasalah. Branch uji itu tidak di-merge.
+
+Pemeriksaan yang sama dijalankan di mesin lokal pada Flutter 3.47.7 sebelum push:
+
+```text
+$ flutter analyze --fatal-infos
+Analyzing 13-week-13-ci-cd-automation...
+No issues found! (ran in 4.4s)
+
+$ flutter test
+00:05 +68: All tests passed!
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 52 files (0 changed) in 0.40 seconds.
+```
+
+Versi lokal disamakan dengan pin CI supaya hasil keduanya bisa dibandingkan langsung.
+
+## 8. Risiko yang masih terbuka
 
 | # | Risiko | Dampak | Rencana |
 | --- | --- | --- | --- |
@@ -99,3 +131,4 @@ PR (termasuk dari fork) tanpa membocorkan apa pun.
 | R4 | Cache pub bisa basi setelah `pubspec.yaml` berubah | Build lambat, bukan salah | Kunci cache mengikuti hash `pubspec.lock` (sudah bawaan `flutter-action`) |
 | R5 | Coverage tidak dipublikasikan ke layanan pihak ketiga | Tren coverage tidak terlihat | Cukup ringkasan di run summary untuk sekarang |
 | R6 | Flutter 3.50 menandai `package:flutter/material.dart` deprecated (arahnya `package:material_ui`) | CI dengan `--fatal-infos` gagal di versi terbaru, padahal kode belum berubah | Workflow dipin ke 3.47.7; migrasi import direncanakan sebelum naik versi |
+| R7 | Repositori bersifat publik, sedangkan artefak AAB/APK adalah keluaran rilis | Unduhan artefak Actions tetap butuh login, tetapi kode dan konfigurasi rilis terlihat siapa pun | Artefak diberi retensi 7 hari dan tidak pernah di-commit; rilis nyata tetap butuh keystore terpisah |

@@ -25,6 +25,7 @@ bisa ditinjau orang lain: artefak APK/AAB, log per langkah, dan versi yang jelas
 | Commit yang menghasilkan | `0630dea` |
 | Durasi | 6 menit 4 detik (job 6 menit 1 detik) |
 | Artefak | `android-builds`, 74 MB, kedaluwarsa 5 Desember 2026 |
+| Run gate test merah | [PR #17 · 46258833044](https://github.com/sultanariva/244107020187-mobile-course/actions/runs/46258833044) |
 | Versi | `1.1.0+2`, tag `v1.1.0` |
 
 ![Run sukses](screenshots/01_run_sukses.png)
@@ -176,6 +177,56 @@ unggah artefak. Ringkasan coverage ikut tertulis di halaman run.
 
 ---
 
+### 7.3. Pemeriksaan yang sama dijalankan lokal sebelum push
+
+Codelab meminta format, analisis, dan test dijalankan pada mesin pengembang sebelum
+workflow didorong. Perintah dan keluaran aslinya, dijalankan pada Flutter 3.47.7
+(versi yang sama dengan pin CI):
+
+```text
+$ flutter --version
+Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git
+
+$ flutter analyze --fatal-infos
+Analyzing 13-week-13-ci-cd-automation...
+No issues found! (ran in 4.4s)
+
+$ flutter test
+00:05 +68: All tests passed!
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 52 files (0 changed) in 0.40 seconds.
+```
+
+Hasil lokal identik dengan hasil CI: 0 isu analisis, 68 test lulus, 0 berkas
+berubah format. Karena versinya dipin sama, tidak ada perbedaan hasil antara mesin
+pengembang dan runner.
+
+### 7.4. Bukti gate test: test merah menggagalkan job
+
+Codelab meminta kepastian bahwa kegagalan test membuat job gagal. Itu diuji dengan
+percobaan terkendali, bukan diasumsikan: satu berkas test sengaja dibuat gagal
+(`expect(1 + 1, 3)`) di branch `test/ci-gate-verification`, lalu diajukan sebagai
+PR #17 ([run 46258833044](https://github.com/sultanariva/244107020187-mobile-course/actions/runs/46258833044)).
+
+![Run gagal karena test merah](screenshots/03_run_gagal_test_merah.png)
+
+| Yang diperiksa | Hasil |
+| --- | --- |
+| Kesimpulan run | `failure` |
+| Langkah yang gagal | `Test + coverage` (satu-satunya langkah merah) |
+| Ringkasan test | `68 tests passed, 1 failed.` |
+| Langkah `Build APK release` | tidak dijalankan |
+| Langkah `Build AAB release` | tidak dijalankan |
+| Langkah `Unggah artefak Android` | tidak dijalankan |
+
+Baris terakhir itu yang penting: bukan hanya job berwarna merah, tetapi sisa
+pipeline benar-benar berhenti. Tidak ada APK/AAB yang dihasilkan dari kode yang
+test-nya gagal. Branch `test/ci-gate-verification` dan berkas test sengaja itu tidak
+di-merge ke `main`, sehingga tidak mencemari riwayat rilis.
+
+---
+
 ## 8. Tugas
 
 | Butir tugas | Status | Bukti |
@@ -184,7 +235,9 @@ unggah artefak. Ringkasan coverage ikut tertulis di halaman run.
 | Build APK dan AAB sebagai artefak | ✅ | `android-builds` 74 MB, 2 berkas terverifikasi |
 | Jalankan lewat PR/push, sertakan bukti + commit | ✅ | PR #16, run #2, commit `0630dea` |
 | Dokumentasi versi berikutnya | ✅ | `1.1.0+2`, tag `v1.1.0` |
-| Dokumentasi risiko keamanan tersisa | ✅ | tabel R1-R6 di [docs/ci-cd.md](docs/ci-cd.md) |
+| Dokumentasi risiko keamanan tersisa | ✅ | tabel R1-R7 di [docs/ci-cd.md](docs/ci-cd.md) |
+| Kegagalan test menggagalkan job (dibuktikan) | ✅ | PR #17, run `46258833044`: `failure` di langkah Test, build berhenti |
+| Pemeriksaan lokal sebelum push | ✅ | bagian 7.3: `No issues found!`, 68 test, 0 berkas berubah format |
 
 ---
 
@@ -235,3 +288,9 @@ Satu kegagalan nyata terjadi di run pertama dan tidak disembunyikan: Flutter 3.5
 menandai `package:flutter/material.dart` deprecated. Solusi yang dipilih adalah
 memin versi toolchain di CI, dengan migrasi ke `package:material_ui` dicatat
 sebagai risiko R6 dan pekerjaan berikutnya.
+
+Gate test juga tidak hanya diasumsikan bekerja. Satu berkas test sengaja dibuat
+gagal lewat PR #17: run berakhir `failure` di langkah Test, dan langkah build APK,
+build AAB, serta unggah artefak tidak dijalankan sama sekali. Pemeriksaan yang sama
+(format, analisis, test) juga dijalankan di mesin lokal pada Flutter 3.47.7 dengan
+hasil identik: `No issues found!`, 68 test lulus, 0 berkas berubah format.
