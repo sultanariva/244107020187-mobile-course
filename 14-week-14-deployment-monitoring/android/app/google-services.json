@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "30198387082",
+    "project_id": "week5-offline-notes-4982a",
+    "storage_bucket": "week5-offline-notes-4982a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:30198387082:android:01b556fcd78e564c747873",
+        "android_client_info": {
+          "package_name": "com.example.week5_offline_notes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBwrbWwmNyPYjQ7o8jYSFaN3CACvub1zw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

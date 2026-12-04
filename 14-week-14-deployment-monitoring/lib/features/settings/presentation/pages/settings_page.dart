@@ -190,11 +190,12 @@ class _AiSettingsCardState extends ConsumerState<_AiSettingsCard> {
   }
 }
 
-/// Ringkasan telemetry lokal: bukti bahwa jalur peristiwa dan laporan
-/// kesalahan benar-benar berjalan, tanpa mengirim apa pun ke jaringan.
+/// Ringkasan telemetry: bukti bahwa jalur peristiwa dan laporan kesalahan
+/// benar-benar berjalan.
 ///
-/// Di build dengan Firebase, kartu ini diganti tautan ke dashboard
-/// Crashlytics/Analytics. Lihat `docs/release-report.md` bagian keterbatasan.
+/// Angka di sini adalah salinan sesi ini di perangkat. Data yang sama dikirim
+/// ke Firebase Analytics dan Crashlytics; angka di dashboard adalah sumber
+/// kebenaran untuk data lintas perangkat.
 class _TelemetryCard extends ConsumerStatefulWidget {
   const _TelemetryCard();
 
@@ -206,63 +207,70 @@ class _TelemetryCardState extends ConsumerState<_TelemetryCard> {
   @override
   Widget build(BuildContext context) {
     final telemetry = ref.watch(telemetryProvider);
-    final recent = telemetry.events.reversed.take(5).toList();
 
-    return Card(
-      margin: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Telemetry rilis',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 4),
-            Text('Peristiwa tercatat: ${telemetry.eventCount}'),
-            Text('Laporan kesalahan: ${telemetry.errorCount}'),
-            const SizedBox(height: 8),
-            if (recent.isEmpty)
-              const Text('Belum ada peristiwa.')
-            else
-              ...recent.map(
-                (event) => Text(
-                  '• ${event.name} ${event.params}',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-            const SizedBox(height: 8),
-            const Text(
-              'Data disimpan di memori perangkat ini dan tidak dikirim ke '
-              'jaringan. Crashlytics dan Analytics belum aktif karena akses '
-              'Firebase tidak tersedia.',
-              style: TextStyle(fontSize: 12),
-            ),
-            const SizedBox(height: 8),
-            Row(
+    // ListenableBuilder dipakai supaya angka ikut berubah begitu ada peristiwa
+    // atau kesalahan baru. Tanpa ini kartu menampilkan angka basi sampai tab
+    // dibuka ulang, dan itu sudah pernah menyesatkan saat pengujian.
+    return ListenableBuilder(
+      listenable: telemetry,
+      builder: (context, _) {
+        final recent = telemetry.events.reversed.take(5).toList();
+        return Card(
+          margin: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                OutlinedButton(
-                  onPressed: () => setState(telemetry.clear),
-                  child: const Text('Kosongkan'),
+                Text(
+                  'Telemetry rilis',
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
-                const SizedBox(width: 8),
-                TextButton(
-                  // Simulasi untuk membuktikan penangkap kesalahan bekerja.
-                  // Bukan crash sungguhan, dan pesannya sudah disensor.
-                  onPressed: () => setState(
-                    () => telemetry.recordError(
-                      StateError('Uji laporan crash dari halaman Pengaturan'),
-                      StackTrace.current,
+                const SizedBox(height: 4),
+                Text('Peristiwa tercatat: ${telemetry.eventCount}'),
+                Text('Laporan kesalahan: ${telemetry.errorCount}'),
+                const SizedBox(height: 8),
+                if (recent.isEmpty)
+                  const Text('Belum ada peristiwa.')
+                else
+                  ...recent.map(
+                    (event) => Text(
+                      '• ${event.name} ${event.params}',
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
-                  child: const Text('Uji laporan crash'),
+                const SizedBox(height: 8),
+                const Text(
+                  'Peristiwa dan kesalahan dikirim ke Firebase Analytics dan '
+                  'Crashlytics. Angka di atas adalah salinan sesi ini di perangkat; '
+                  'dashboard Firebase adalah sumber data lintas perangkat.',
+                  style: TextStyle(fontSize: 12),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    OutlinedButton(
+                      onPressed: () => setState(telemetry.clear),
+                      child: const Text('Kosongkan'),
+                    ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      // Melempar exception sungguhan supaya jalur
+                      // FlutterError.onError -> Crashlytics (fatal) teruji, bukan
+                      // hanya pemanggilan recordError manual. Pesannya disensor
+                      // oleh sanitizer sebelum dikirim.
+                      onPressed: () => throw StateError(
+                        'Uji crash minggu 14 dari halaman Pengaturan',
+                      ),
+                      child: const Text('Uji crash'),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

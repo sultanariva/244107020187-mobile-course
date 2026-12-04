@@ -41,25 +41,32 @@ membawa rahasia.
 Batas ini disengaja: tanpa backend, riwayat yang tumbuh terus hanya membebani memori
 tanpa memberi nilai tambah.
 
-## 4. Bentuk kontrak untuk penggantian ke Firebase
+## 4. Dua implementasi, satu kontrak
 
-`lib/core/telemetry/telemetry.dart` mendefinisikan antarmuka `Telemetry` dengan dua
-metode: `logEvent` dan `recordError`. `LocalTelemetry` adalah implementasi tanpa
-jaringan. Untuk mengaktifkan Firebase, cukup:
+`lib/core/telemetry/telemetry.dart` mendefinisikan antarmuka `Telemetry`. Ada dua
+implementasi:
 
-1. tambahkan `firebase_core`, `firebase_analytics`, `firebase_crashlytics` dan
-   `google-services.json` untuk paket `com.example.week5_offline_notes`;
-2. buat kelas `FirebaseTelemetry implements Telemetry` yang memanggil
-   `FirebaseAnalytics.logEvent` dan `FirebaseCrashlytics.recordError`;
-3. ganti isi `telemetryProvider` di `lib/core/telemetry/telemetry_providers.dart`.
+| Implementasi | Dipakai saat | Perilaku |
+| --- | --- | --- |
+| `FirebaseTelemetry` | `Firebase.apps` tidak kosong (aplikasi berjalan normal) | kirim ke Analytics + Crashlytics, simpan salinan lokal untuk ringkasan di layar |
+| `LocalTelemetry` | `Firebase.apps` kosong (unit test) | simpan di memori saja, tanpa pemanggilan channel platform |
 
-Pemanggil di `main.dart`, `routes.dart`, `notes_page.dart`,
-`note_detail_page.dart`, dan `settings_page.dart` tidak perlu diubah.
+Pemilihan ada di `telemetryProvider`. Pemanggil di `main.dart`, `routes.dart`,
+`notes_page.dart`, `note_detail_page.dart`, dan `settings_page.dart` tidak tahu
+implementasi mana yang aktif.
+
+Antarmuka juga turunan `Listenable` supaya kartu ringkasan di halaman Pengaturan
+ikut berubah saat ada peristiwa baru. Sebelum itu, kartu menampilkan angka basi
+sampai tab dibuka ulang.
 
 ## 5. Keterbatasan yang harus dinyatakan
 
-Crashlytics dan Analytics **belum aktif** pada build ini karena akun Firebase untuk
-paket aplikasi ini tidak tersedia. Yang terbukti berjalan adalah jalur instrumen:
-peristiwa tercatat dengan parameter tersaring, kesalahan tercatat dengan pesan
-tersensor, dan keduanya terlihat di halaman Pengaturan. Angka crash-free users,
-retensi, dan dashboard tidak bisa dilaporkan dan tidak dikarang.
+1. Yang dilaporkan sebagai bukti adalah **pengiriman** data, bukan analisis tren.
+   Angka crash-free users dan retensi baru bermakna setelah ada beberapa tester
+   menjalankan build.
+2. Riwayat di layar hanya salinan sesi ini di perangkat, bukan data lintas
+   perangkat. Sumber kebenaran lintas perangkat adalah dashboard Firebase.
+3. Pengujian hanya di emulator, bukan perangkat fisik.
+4. Penyensoran bekerja pada pola email dan token panjang. Pesan kesalahan yang
+   memuat data sensitif dalam bentuk lain tidak tertangkap otomatis, sehingga
+   pesan kesalahan tetap tidak boleh memuat isi catatan.
