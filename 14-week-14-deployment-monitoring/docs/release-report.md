@@ -9,7 +9,7 @@ didistribusikan, apa yang ditemukan saat diuji, dan keputusan yang diambil.
 | --- | --- |
 | Versi / build number | `1.3.0` / `4` |
 | Application ID | `com.example.week5_offline_notes` |
-| Commit kandidat | `GANTI_COMMIT` |
+| Commit kandidat | `95d7728` |
 | Tanggal build | 4 Desember 2026 |
 | APK | `app-release.apk`, 52,4 MB, SHA-256 `cb28e5a134cacaa6172680cf00c41406870a8400c8cfca2d4b02d8f2040b1827` |
 | AAB | `app-release.aab`, 52,1 MB, SHA-256 `db1cd8183f5891ba3256fa70442e3b548e7e530f8aa5a6ca09f5f6dc5546ab59` |

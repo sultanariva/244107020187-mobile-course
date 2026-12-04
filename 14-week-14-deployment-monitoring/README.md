@@ -24,7 +24,7 @@ diamati, dan diputuskan lanjut atau ditahan berdasarkan data.
 | Versi aplikasi | `1.3.0` (build number `4`) |
 | Application ID | `com.example.week5_offline_notes` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 |
-| Kandidat rilis (commit) | `f00bc5f` |
+| Kandidat rilis (commit) | `95d7728` |
 | APK release | 52,4 MB, SHA-256 `cb28e5a134cacaa6172680cf00c41406870a8400c8cfca2d4b02d8f2040b1827` |
 | AAB release | 52,1 MB, SHA-256 `db1cd8183f5891ba3256fa70442e3b548e7e530f8aa5a6ca09f5f6dc5546ab59` |
 | Tanda tangan | keystore upload lokal, `CN=Toyami Nekochi, OU=Mobile Course, O=Polinema, L=Malang, ST=Jawa Timur, C=ID` |
@@ -158,7 +158,7 @@ flutter build apk --release         -> build/app/outputs/flutter-apk/app-release
 | Isi AAB | `unzip -l` | 389 entri, termasuk `BundleConfig.pb`, `base/manifest/AndroidManifest.xml`, `base/dex/classes.dex` |
 | Checksum | `sha256sum` | lihat tabel ringkasan |
 
-Kedua artefak dibangun **setelah** commit `f00bc5f` dibuat, dari working tree yang
+Kedua artefak dibangun **setelah** commit `95d7728` dibuat, dari working tree yang
 isinya sama dengan commit tersebut (`git diff --stat f00bc5f -- lib test pubspec.yaml android`
 kosong). Build diulang dari tree itu menghasilkan checksum identik dengan build
 sebelumnya, sehingga artefak yang dilaporkan dapat dilacak ke satu commit.
