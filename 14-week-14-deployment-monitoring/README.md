@@ -158,10 +158,10 @@ flutter build apk --release         -> build/app/outputs/flutter-apk/app-release
 | Isi AAB | `unzip -l` | 389 entri, termasuk `BundleConfig.pb`, `base/manifest/AndroidManifest.xml`, `base/dex/classes.dex` |
 | Checksum | `sha256sum` | lihat tabel ringkasan |
 
-Kedua artefak dibangun **setelah** commit `95d7728` dibuat, dari working tree yang
-isinya sama dengan commit tersebut (`git diff --stat f00bc5f -- lib test pubspec.yaml android`
-kosong). Build diulang dari tree itu menghasilkan checksum identik dengan build
-sebelumnya, sehingga artefak yang dilaporkan dapat dilacak ke satu commit.
+Artefak dibangun dari working tree yang isinya sama dengan commit `95d7728`, lalu
+build diulang dari tree yang sudah di-commit dan menghasilkan checksum identik:
+`db1cd818…` untuk AAB dan `cb28e5a1…` untuk APK. Karena hasilnya sama, artefak yang
+dilaporkan dapat dilacak ke satu commit, bukan ke keadaan working tree yang berubah-ubah.
 
 Perbedaan penting dibanding minggu 13: artefak minggu 13 ditandatangani debug key
 (`CN=Android Debug`), sehingga tidak layak didistribusikan. Artefak minggu 14 sudah
