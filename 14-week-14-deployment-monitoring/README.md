@@ -284,7 +284,27 @@ I TRuntime.CctTransportBackend: Status Code: 200
 `Status Code: 200` dari kedua endpoint adalah bukti server menerima laporan.
 Bukan klaim dashboard, karena angka di dashboard diperiksa terpisah (bagian 6.4).
 
-### 6.4. Bukti peristiwa dan kesalahan tercatat
+### 6.4. Verifikasi di dashboard Crashlytics
+
+Laporan yang dikirim dari perangkat sudah terlihat di Firebase Console, bukan hanya
+di log perangkat. Pemeriksaan dilakukan oleh pemilik akun pada 4 Desember 2026:
+
+| Yang diperiksa | Hasil |
+| --- | --- |
+| Crash muncul di dashboard | ya |
+| Versi | `1.3.0` |
+| Pesan | `Uji crash minggu 14 dari halaman Pengaturan` |
+
+![Dashboard Crashlytics](screenshots/06_crashlytics_dashboard.png)
+
+Tangkapan layar diambil oleh pemilik akun Firebase, karena dashboard hanya bisa
+dibuka dengan kredensial Google pemilik project.
+
+Ini yang membedakan "sudah terkirim" dari "sudah diterima dan diproses": log
+perangkat membuktikan pengiriman (HTTP 200), dashboard membuktikan data benar-benar
+masuk ke sistem Crashlytics.
+
+### 6.5. Bukti peristiwa dan kesalahan tercatat
 
 ![Peristiwa telemetry tercatat](screenshots/03_telemetry_peristiwa.png)
 
@@ -315,7 +335,7 @@ Perhatikan juga isi parameter `note_created`: hanya `result` dan `length_bucket`
 Judul catatan uji berisi "Catatan rilis minggu 14" dan teks itu tidak pernah muncul
 di telemetry, baik di layar maupun di payload yang dikirim.
 
-### 6.5. Uji unit untuk jalur telemetry
+### 6.6. Uji unit untuk jalur telemetry
 
 Tujuh test di `test/local_telemetry_test.dart`:
 

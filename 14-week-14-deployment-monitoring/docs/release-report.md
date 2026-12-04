@@ -72,6 +72,7 @@ Success
 | Berpindah tab | tap tab Pengaturan | peristiwa `screen_view {route: settings}` tercatat |
 | Ringkasan telemetry | buka kartu "Telemetry rilis" | 2 peristiwa, 0 kesalahan |
 | Crash uji | tombol "Uji crash" melempar `StateError` | laporan kesalahan menjadi 1 seketika, Crashlytics menerima HTTP 200 |
+| Verifikasi dashboard | Firebase Console dibuka pemilik akun | crash versi `1.3.0` tampil dengan pesan uji (screenshot `06_crashlytics_dashboard.png`) |
 | Kesalahan fatal tak sengaja | `grep -ci "FATAL EXCEPTION"` | 0 |
 
 ## 4. Temuan
