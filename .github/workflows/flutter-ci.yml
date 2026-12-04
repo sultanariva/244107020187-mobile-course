@@ -14,15 +14,24 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-defaults:
-  run:
-    working-directory: 13-week-13-ci-cd-automation
-
 jobs:
   test-and-build:
-    name: Format, analisis, test, dan build Android
+    name: Format, analisis, test, dan build Android (${{ matrix.project }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # Folder minggu yang berisi project Flutter lengkap (pubspec + android).
+        # Folder laporan lain hanya berisi lib/test/docs sehingga tidak dibangun.
+        project:
+          - 13-week-13-ci-cd-automation
+          - 14-week-14-deployment-monitoring
+
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
 
     steps:
       - name: Ambil source code
@@ -68,12 +77,15 @@ jobs:
       - name: Build AAB release
         run: flutter build appbundle --release
 
+      # Tanpa android/key.properties (yang tidak pernah masuk repositori), build
+      # rilis di CI ditandatangani debug key. Signing produksi hanya dilakukan
+      # di mesin pengembang; lihat docs/release-report.md minggu 14.
       - name: Unggah artefak Android
         uses: actions/upload-artifact@v4
         with:
-          name: android-builds
+          name: android-builds-${{ matrix.project }}
           path: |
-            13-week-13-ci-cd-automation/build/app/outputs/flutter-apk/app-release.apk
-            13-week-13-ci-cd-automation/build/app/outputs/bundle/release/app-release.aab
+            ${{ matrix.project }}/build/app/outputs/flutter-apk/app-release.apk
+            ${{ matrix.project }}/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7

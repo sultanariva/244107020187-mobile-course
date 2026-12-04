@@ -127,7 +127,7 @@ Versi lokal disamakan dengan pin CI supaya hasil keduanya bisa dibandingkan lang
 | --- | --- | --- | --- |
 | R1 | APK/AAB ditandatangani debug key bawaan Flutter | Bisa diinstal untuk uji internal, **tidak layak Play Store** | Tambah workflow rilis terpisah dengan keystore dari Secrets, dibatasi ke tag |
 | R2 | Workflow tidak mem-verifikasi tanda tangan artefak | Artefak bisa tertukar tanpa ketahuan | Simpan checksum SHA-256 di ringkasan run |
-| R3 | Tidak ada `flutter analyze` untuk folder minggu lain | Kode laporan minggu lain bisa rusak tanpa terdeteksi | Matrix job per folder yang punya `pubspec.yaml` |
+| R3 | Tidak ada `flutter analyze` untuk folder minggu lain | Kode laporan minggu lain bisa rusak tanpa terdeteksi | Sebagian ditutup: matrix job kini mencakup folder 13 dan 14. Folder 01, 02, 10, 11, 12 belum |
 | R4 | Cache pub bisa basi setelah `pubspec.yaml` berubah | Build lambat, bukan salah | Kunci cache mengikuti hash `pubspec.lock` (sudah bawaan `flutter-action`) |
 | R5 | Coverage tidak dipublikasikan ke layanan pihak ketiga | Tren coverage tidak terlihat | Cukup ringkasan di run summary untuk sekarang |
 | R6 | Flutter 3.50 menandai `package:flutter/material.dart` deprecated (arahnya `package:material_ui`) | CI dengan `--fatal-infos` gagal di versi terbaru, padahal kode belum berubah | Workflow dipin ke 3.47.7; migrasi import direncanakan sebelum naik versi |

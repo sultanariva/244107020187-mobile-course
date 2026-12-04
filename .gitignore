@@ -5,6 +5,11 @@
 **/android/local.properties
 **/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
 
+# Material signing: tidak boleh masuk repositori
+**/android/key.properties
+**/*.jks
+**/*.keystore
+
 # Berkas editor / OS
 **/.idea/
 **/*.iml
