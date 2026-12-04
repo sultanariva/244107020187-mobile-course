@@ -24,9 +24,9 @@ diamati, dan diputuskan lanjut atau ditahan berdasarkan data.
 | Versi aplikasi | `1.2.0` (build number `3`) |
 | Application ID | `com.example.week5_offline_notes` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 |
-| Kandidat rilis (commit) | `GANTI_COMMIT` |
-| APK release | 51,5 MB, SHA-256 `GANTI_APK_SHA` |
-| AAB release | 50,1 MB, SHA-256 `GANTI_AAB_SHA` |
+| Kandidat rilis (commit) | `f00bc5f` |
+| APK release | 51,5 MB, SHA-256 `fd44e1aa1c9058ef7c75cc06ad3733cd78b36d897a9e55399b0c9ed22d603b83` |
+| AAB release | 50,1 MB, SHA-256 `1805e686180e6ca1d03bf274addf6af39bb3358fda323806c3bf85eb765ee32f` |
 | Tanda tangan | keystore upload lokal, `CN=Toyami Nekochi, OU=Mobile Course, O=Polinema, L=Malang, ST=Jawa Timur, C=ID` |
 | SHA-256 sertifikat | `29:DD:89:1A:2C:C9:27:E6:20:67:62:D4:0E:3B:5C:18:ED:50:4B:D6:A6:F3:B5:58:CE:B3:59:A3:1E:4C:56:73` |
 | Perangkat uji | emulator `Toyami_Phone`, Android 17 (API 37), `sdk_gphone16k_x86_64` |
@@ -139,6 +139,11 @@ flutter build apk --release         -> build/app/outputs/flutter-apk/app-release
 | Tanda tangan AAB | `keytool -printcert -jarfile` | DN sama, SHA-256 `29:DD:89:...:56:73` |
 | Isi AAB | `unzip -l` | 389 entri, termasuk `BundleConfig.pb`, `base/manifest/AndroidManifest.xml`, `base/dex/classes.dex` |
 | Checksum | `sha256sum` | lihat tabel ringkasan |
+
+Kedua artefak dibangun **setelah** commit `f00bc5f` dibuat, dari working tree yang
+isinya sama dengan commit tersebut (`git diff --stat f00bc5f -- lib test pubspec.yaml android`
+kosong). Build diulang dari tree itu menghasilkan checksum identik dengan build
+sebelumnya, sehingga artefak yang dilaporkan dapat dilacak ke satu commit.
 
 Perbedaan penting dibanding minggu 13: artefak minggu 13 ditandatangani debug key
 (`CN=Android Debug`), sehingga tidak layak didistribusikan. Artefak minggu 14 sudah

@@ -26,7 +26,7 @@ Dokumen ini berfungsi sebagai papan pelacak progres komprehensif dari setiap cap
 | **11** | Performance Optimization & Profiling | ✅ | 5 optimasi terukur (avg −14,7%, p90 −18,2%, jank −20,9%), docs performa + timeline JSON | [README Minggu 11](11-week-11-performance-optimization/README.md) |
 | **12** | Testing & Quality Assurance | ✅ | 68 test (35 baru), coverage 62,3% → 82,0%, integration test alur utama lulus | [README Minggu 12](12-week-12-testing-quality-assurance/README.md) |
 | **13** | CI/CD Automation with GitHub Actions | ✅ | Pipeline Flutter CI (format, analyze --fatal-infos, 68 test, coverage), artefak APK+AAB 74 MB, run #2 sukses 6m 4s | [README Minggu 13](13-week-13-ci-cd-automation/README.md) |
-| **14** | Deployment & Production Monitoring | ⏳ | Play Store bundle, Crashlytics, dan performance monitoring | [README Minggu 14](14-week-14-deployment-monitoring/README.md) |
+| **14** | Deployment & Production Monitoring | ✅ | Kandidat rilis 1.2.0+3 bertanda tangan upload key, AAB 50,1 MB dipasang via bundletool, telemetry tersaring (3 peristiwa, 75 test). Crashlytics/Analytics belum aktif: tidak ada akses Firebase | [README Minggu 14](14-week-14-deployment-monitoring/README.md) |
 | **15** | Secure Mobile Development | ⏳ | Code obfuscation, SSL pinning, dan root detection | [README Minggu 15](15-week-15-secure-mobile-development/README.md) |
 | **16** | Final Project Expo & Showcase | ⏳ | Demo aplikasi, laporan akhir, dan video presentasi | [README Minggu 16](16-week-16-final-project-expo/README.md) |
 

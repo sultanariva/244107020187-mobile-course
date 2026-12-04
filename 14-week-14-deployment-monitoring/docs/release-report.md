@@ -9,10 +9,10 @@ didistribusikan, apa yang ditemukan saat diuji, dan keputusan yang diambil.
 | --- | --- |
 | Versi / build number | `1.2.0` / `3` |
 | Application ID | `com.example.week5_offline_notes` |
-| Commit kandidat | `GANTI_COMMIT` |
+| Commit kandidat | `f00bc5f` |
 | Tanggal build | 4 Desember 2026 |
-| APK | `app-release.apk`, 51,5 MB, SHA-256 `GANTI_APK_SHA` |
-| AAB | `app-release.aab`, 50,1 MB, SHA-256 `GANTI_AAB_SHA` |
+| APK | `app-release.apk`, 51,5 MB, SHA-256 `fd44e1aa1c9058ef7c75cc06ad3733cd78b36d897a9e55399b0c9ed22d603b83` |
+| AAB | `app-release.aab`, 50,1 MB, SHA-256 `1805e686180e6ca1d03bf274addf6af39bb3358fda323806c3bf85eb765ee32f` |
 | Alias kunci | `upload` (`week14_upload.jks`, di luar repositori) |
 | Sertifikat | `CN=Toyami Nekochi, OU=Mobile Course, O=Polinema, L=Malang, ST=Jawa Timur, C=ID` |
 | SHA-256 sertifikat | `29:DD:89:1A:2C:C9:27:E6:20:67:62:D4:0E:3B:5C:18:ED:50:4B:D6:A6:F3:B5:58:CE:B3:59:A3:1E:4C:56:73` |
