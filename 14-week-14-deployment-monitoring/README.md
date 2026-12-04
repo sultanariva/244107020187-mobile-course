@@ -328,9 +328,16 @@ Yang **menahan** kenaikan ke produksi:
 | `docs/release-report.md` berisi bukti, temuan, dampak, keputusan | ✅ | [docs/release-report.md](docs/release-report.md) |
 | Catatan penggunaan AI, konteks log yang disamarkan, cara verifikasi | ✅ | bagian 9 `docs/release-report.md` |
 
-Dua butir bertanda ⚠️ bukan karena tidak dikerjakan, tetapi karena layanan yang
-diminta codelab tidak dapat diakses. Codelab mengizinkan demonstrasi alternatif
-selama keterbatasannya dinyatakan, dan itu yang dilakukan.
+Dua butir bertanda ⚠️ punya bobot yang berbeda dan tidak boleh disamakan:
+
+- **Distribusi** tetap terpenuhi secara sah. Codelab sendiri menyediakan jalur
+  alternatif bila akun Play Console tidak tersedia, dan yang dipakai di sini adalah
+  jalur alternatif itu: artefak rilis dipasang dan dijalankan di perangkat uji.
+- **Crashlytics dan Analytics tidak terpenuhi.** Yang dibangun adalah kontrak
+  `Telemetry` dengan implementasi lokal, yaitu pengganti sebagian: jalur pencatatan
+  peristiwa dan kesalahan terbukti bekerja, tetapi tidak ada Crashlytics, tidak ada
+  data crash dari perangkat penguji, dan tidak ada dashboard. Butir ini baru bisa
+  dinyatakan selesai setelah project Firebase untuk paket ini tersedia.
 
 ---
 
