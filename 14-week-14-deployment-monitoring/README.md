@@ -55,6 +55,24 @@ Perubahan ini sekaligus menutup sebagian risiko R3 minggu 13 (folder minggu lain
 tidak pernah dianalisis). Nama artefak kini memakai akhiran folder
 (`android-builds-<folder>`) supaya dua matriks tidak saling menimpa.
 
+Hasil pipeline pada commit `587a3c9`
+([run 47308166713](https://github.com/sultanariva/244107020187-mobile-course/actions/runs/47308166713)):
+
+| Job | Kesimpulan | Angka |
+| --- | --- | --- |
+| `... (14-week-14-deployment-monitoring)` | `success` | `No issues found! (ran in 13.6s)`, `75 tests passed`, APK 54,2 MB + AAB 52,9 MB |
+| `... (13-week-13-ci-cd-automation)` | `success` | `68 tests passed`, APK + AAB |
+
+| Artefak | Ukuran |
+| --- | --- |
+| `android-builds-14-week-14-deployment-monitoring` | 77.130.692 byte |
+| `android-builds-13-week-13-ci-cd-automation` | 77.632.419 byte |
+
+Ukuran artefak CI lebih besar dari build lokal (54,2 MB vs 51,5 MB) karena CI tidak
+punya `key.properties` dan membangun dengan debug key plus konfigurasi default. Ini
+disengaja: material signing tidak boleh berada di runner. Artefak yang dilaporkan
+sebagai kandidat rilis adalah hasil build lokal bertanda tangan upload key.
+
 Alur kandidat rilis yang dijalankan:
 
 1. kode minggu 14 disalin dari project nyata `week5_offline_notes` ke folder minggu;
