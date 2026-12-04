@@ -27,6 +27,6 @@ Dokumen ini berfungsi sebagai papan pelacak progres komprehensif dari setiap cap
 | **12** | Testing & Quality Assurance | ✅ | 68 test (35 baru), coverage 62,3% → 82,0%, integration test alur utama lulus | [README Minggu 12](12-week-12-testing-quality-assurance/README.md) |
 | **13** | CI/CD Automation with GitHub Actions | ✅ | Pipeline Flutter CI (format, analyze --fatal-infos, 68 test, coverage), artefak APK+AAB 74 MB, run #2 sukses 6m 4s | [README Minggu 13](13-week-13-ci-cd-automation/README.md) |
 | **14** | Deployment & Production Monitoring | ✅ | Rilis 1.3.0+4 bertanda tangan upload key, AAB dipasang via bundletool, Crashlytics + Analytics aktif (HTTP 200), 75 test. Distribusi Play Console belum ada akunnya | [README Minggu 14](14-week-14-deployment-monitoring/README.md) |
-| **15** | Secure Mobile Development | ⏳ | Code obfuscation, SSL pinning, dan root detection | [README Minggu 15](15-week-15-secure-mobile-development/README.md) |
+| **15** | Secure Mobile Development | ✅ | Threat model OWASP Mobile Top 10, secure storage + siklus hidup token, R8 + obfuscation, pinning teruji (belum aktif), 95 test | [README Minggu 15](15-week-15-secure-mobile-development/README.md) |
 | **16** | Final Project Expo & Showcase | ⏳ | Demo aplikasi, laporan akhir, dan video presentasi | [README Minggu 16](16-week-16-final-project-expo/README.md) |
 

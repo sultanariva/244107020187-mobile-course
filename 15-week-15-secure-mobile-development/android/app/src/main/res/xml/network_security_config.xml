@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Konfigurasi jaringan build rilis.
+
+  Cleartext ditolak untuk semua domain tanpa pengecualian: kredensial maupun
+  data catatan hanya boleh lewat HTTPS. Pengecualian server lokal (10.0.2.2,
+  127.0.0.1) dipindah ke src/debug/res/xml/ dengan nama berkas sama, sehingga
+  build debug tetap bisa menguji server di PC tanpa melonggarkan kebijakan
+  rilis.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
